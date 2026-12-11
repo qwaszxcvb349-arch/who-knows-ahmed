@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO KNOWS AHMED?</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap');
+
+:root {
+  --gold: #d6b66a;
+  --bg: #101114;
+  --card: #1b1d22;
+  --text: #ffffff;
+  --muted: #a4a5aa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Cairo', sans-serif;
+  padding: 20px 14px;
+}
+
+.container {
+  max-width: 760px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  padding: 35px 10px 25px;
+}
+
+.badge {
+  display: inline-block;
+  color: var(--gold);
+  border: 1px solid #806c3d;
+  border-radius: 30px;
+  padding: 5px 18px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  margin: 15px 0 5px;
+  font-weight: 900;
+}
+
+h1 span { color: var(--gold); }
+
+.subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.panel {
+  background: var(--card);
+  border: 1px solid #303138;
+  border-radius: 20px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.gold { color: var(--gold); }
+
+label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 12px;
+  background: #101114;
+  color: white;
+  border: 1px solid #45454b;
+  font-family: inherit;
+  font-size: 16px;
+  outline: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(120deg,#f1d58e,#b38a39);
+  color: #17130b;
+  font-size: 17px;
+  font-weight: 900;
+  margin-top: 16px;
+}
+
+.main-btn:hover { transform: translateY(-2px); }
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.stat {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 13px;
+  text-align: center;
+  flex: 1;
+  border: 1px solid #303138;
+}
+
+.stat strong {
+  display: block;
+  font-size: 22px;
+  color: var(--gold);
+}
+
+.stat small { color: var(--muted); }
+
+.progress {
+  height: 7px;
+  background: #303138;
+  border-radius: 20px;
+  overflow: hidden;
+  margin: 15px 0 25px;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: .3s;
+}
+
+.question {
+  background: var(--card);
+  border: 1px solid #33353b;
+  border-radius: 17px;
+  padding: 18px;
+  margin-bottom: 16px;
+}
+
+.question-title {
+  font-weight: 800;
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.number {
+  color: var(--gold);
+  margin-left: 7px;
+}
+
+.answers {
+  display: grid;
+  gap: 9px;
+}
+
+.answer {
+  background: #25272d;
+  color: white;
+  border: 1px solid #393b42;
+  border-radius: 11px;
+  padding: 13px 15px;
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--gold);
+  background: #333039;
+}
+
+.answer.correct {
+  background: #145b38;
+  border-color: #31c779;
+  color: white;
+}
+
+.answer.wrong {
+  background: #762c32;
+  border-color: #ff5964;
+  color: white;
+}
+
+.answer:disabled { cursor: default; }
+
+#quiz, #result { display: none; }
+
+.result-card {
+  text-align: center;
+  padding: 35px 20px;
+}
+
+.score {
+  font-size: 65px;
+  font-weight: 900;
+  color: var(--gold);
+}
+
+.result-message {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.result-detail {
+  color: var(--muted);
+  margin: 12px 0 25px;
+}
+
+.share-btn {
+  width: 100%;
+  background: #238b57;
+  color: white;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  padding: 25px;
+}
+
+.hidden { display: none !important; }
+
+@media(max-width:480px) {
+  body { padding: 10px; }
+  .panel { padding: 17px; }
+  .question { padding: 14px; }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header>
+  <div class="badge">THE ULTIMATE CHALLENGE</div>
+  <h1>WHO KNOWS <span>AHMED?</span></h1>
+  <div class="subtitle">هل أنت فعلًا تعرف أحمد؟ اختبر معلوماتك عنه!</div>
+</header>
+
+<!-- START -->
+<section id="start" class="panel">
+  <h2 class="gold">🏆 تحدي معرفة أحمد</h2>
+  <p style="color:#aaa;font-size:14px;line-height:2">
+    أمامك 20 سؤالًا عن شخصية أحمد وتفضيلاته.
+    اختر الوقت المناسب لك، وحاول تحقيق أعلى نتيجة ممكنة!
+  </p>
+
+  <label for="timeInput">⏱️ حدد وقت التحدي بالدقائق</label>
+  <input id="timeInput" type="number" min="0.5" max="60"
+         step="0.5" value="2.5">
+
+  <button class="main-btn" onclick="startQuiz()">
+    ابدأ التحدي 🚀
+  </button>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+
+  <div class="stats">
+    <div class="stat">
+      <strong id="timer">02:30</strong>
+      <small>الوقت المتبقي</small>
+    </div>
+
+    <div class="stat">
+      <strong id="answered">0/20</strong>
+      <small>تمت الإجابة</small>
+    </div>
+
+    <div class="stat">
+      <strong id="scoreNow">0</strong>
+      <small>النقاط</small>
+    </div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <div id="questions"></div>
+
+  <button class="main-btn" onclick="finishQuiz()">
+    إنهاء الاختبار وعرض النتيجة
+  </button>
+
+</section>
+
+<!-- RESULT -->
+<section id="result" class="panel result-card">
+
+  <div class="badge">CHALLENGE COMPLETED</div>
+
+  <h2>نتيجتك النهائية 🏆</h2>
+
+  <div class="score" id="finalScore">0/20</div>
+
+  <div class="result-message" id="message"></div>
+
+  <div class="result-detail" id="details"></div>
+
+  <button class="share-btn" onclick="shareResult()">
+    📤 شارك نتيجتك مع أصحابك
+  </button>
+
+  <button class="main-btn" onclick="location.reload()">
+    إعادة التحدي
+  </button>
+
+</section>
+
+<footer>
+  © WHO KNOWS AHMED? | تحدي الأصدقاء
+</footer>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"إيه أكتر أكلة أحمد بيحبها؟",
+a:["البيتزا","الكشري","الشاورما","المكرونة بالبشاميل"],
+c:1
+},
+{
+q:"إيه المشروب المفضل عند أحمد؟",
+a:["القهوة","الشاي","العصير","البيبسي"],
+c:0
+},
+{
+q:"أحمد لما يكون متضايق بيعمل إيه؟",
+a:["ينعزل عن الناس","يتكلم مع صاحبه المقرب","يخرج ويغير جو","ينام"],
+c:0
+},
+{
+q:"إيه أكتر حاجة أحمد بيكرهها؟",
+a:["الكذب","التجاهل","الخيانة","عدم التقدير"],
+c:3
+},
+{
+q:"أحمد شخصيته أقرب لإيه؟",
+a:["هادي وكتوم","اجتماعي ومرح","عصبي وسريع الانفعال","غامض وبيحب العزلة"],
+c:2
+},
+{
+q:"إيه أكبر حلم عند أحمد؟",
+a:["يبقى رجل أعمال","يبقى مبرمج مشهور","يبني شركة تكنولوجية","يسافر ويعيش بره"],
+c:3
+},
+{
+q:"أحمد بيفضل يقضي الإجازة إزاي؟",
+a:["في البيت","مع أصحابه","في السفر","في الخروجات"],
+c:0
+},
+{
+q:"إيه أكتر حاجة ممكن تفرّح أحمد؟",
+a:["هدية مفاجئة","كلمة تقدير","تحقيق إنجاز","مقابلة شخص بيحبه"],
+c:3
+},
+{
+q:"أحمد بيثق في الناس بسرعة؟",
+a:["آه جدًا","لأ، بصعوبة","حسب الشخص","بيثق في أصحابه بس"],
+c:2
+},
+{
+q:"لو أحمد زعل من صاحبه، هيعمل إيه؟",
+a:["يواجهه","يتجاهله","يستنى صاحبه يبدأ الكلام","يبعد من غير كلام"],
+c:3
+},
+{
+q:"إيه أكتر حاجة بتستفز أحمد؟",
+a:["الكذب","الاستهزاء بيه","المقاطعة أثناء الكلام","عدم الالتزام بالوعد"],
+c:1
+},
+{
+q:"أحمد بيفضل أنهي وقت؟",
+a:["الصبح","الظهر","المغرب","آخر الليل"],
+c:3
+},
+{
+q:"لو أحمد كسب مليون جنيه، أول حاجة هيعملها إيه؟",
+a:["يشتري عربية","يبدأ مشروع","يشتري بيت","يستثمر الفلوس"],
+c:2
+},
+{
+q:"أحمد بيحب الهدايا من أي نوع؟",
+a:["هدايا غالية","هدايا عملية","هدايا رمزية","مفاجآت غير متوقعة"],
+c:3
+},
+{
+q:"إيه أكتر صفة بتميز أحمد؟",
+a:["الطموح","الذكاء","الجدعنة","الإصرار"],
+c:2
+},
+{
+q:"أحمد لما ياخد قرار مهم؟",
+a:["يقرر بسرعة","يفكر كتير","يستشير أصحابه","يمشي ورا إحساسه"],
+c:3
+},
+{
+q:"إيه نوع الأفلام اللي أحمد ممكن يفضله؟",
+a:["الأكشن","الكوميديا","الغموض والتحقيقات","الخيال العلمي"],
+c:3
+},
+{
+q:"إيه أكتر حاجة أحمد نفسه يحققها قريب؟",
+a:["النجاح الدراسي","إطلاق تطبيق ناجح","تحقيق استقلال مادي","تعلم مهارة جديدة"],
+c:2
+},
+{
+q:"لو أحمد سافر، يختار أنهي مكان؟",
+a:["دبي","تركيا","ألمانيا","اليابان"],
+c:3
+},
+{
+q:"إيه الحاجة اللي أحمد مستحيل يتنازل عنها؟",
+a:["كرامته","أحلامه","عيلته","أصحابه"],
+c:1
+}
+
+];
+
+let score = 0;
+let count = 0;
+let remaining = 150;
+let interval = null;
+let finished = false;
+
+function startQuiz() {
+
+  const input = Number(document.getElementById("timeInput").value);
+
+  if (!Number.isFinite(input) || input < 0.5 || input > 60) {
+    alert("اختار وقت من نصف دقيقة إلى 60 دقيقة.");
+    return;
+  }
+
+  remaining = Math.round(input * 60);
+
+  document.getElementById("start").style.display = "none";
+  document.getElementById("quiz").style.display = "block";
+
+  renderQuestions();
+  updateTimer();
+
+  interval = setInterval(() => {
+    remaining--;
+    updateTimer();
+
+    if (remaining <= 0) {
+      finishQuiz();
+    }
+  }, 1000);
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function renderQuestions() {
+
+  const container = document.getElementById("questions");
+
+  container.innerHTML = questions.map((item, index) => `
+    <div class="question" id="question-${index}">
+      <div class="question-title">
+        <span class="number">${String(index+1).padStart(2,"0")}.</span>
+        ${item.q}
+      </div>
+
+      <div class="answers">
+        ${item.a.map((answer, i) => `
+          <button class="answer"
+            onclick="selectAnswer(${index},${i})">
+            ${String.fromCharCode(65+i)}. ${answer}
+          </button>
+        `).join("")}
+      </div>
+    </div>
+  `).join("");
+
+}
+
+function selectAnswer(qIndex, answerIndex) {
+
+  if (finished) return;
+
+  const card = document.getElementById("question-" + qIndex);
+
+  if (card.dataset.answered === "true") return;
+
+  card.dataset.answered = "true";
+
+  const buttons = card.querySelectorAll(".answer");
+  const correct = questions[qIndex].c;
+
+  buttons.forEach((button, index) => {
+
+    button.disabled = true;
+
+    if (index === correct) {
+      button.classList.add("correct");
+    }
+
+    if (index === answerIndex && answerIndex !== correct) {
+      button.classList.add("wrong");
+    }
+
+  });
+
+  if (answerIndex === correct) {
+    score++;
+  }
+
+  count++;
+
+  document.getElementById("answered").textContent = count + "/20";
+  document.getElementById("scoreNow").textContent = score;
+
+  document.getElementById("progressBar").style.width =
+    (count / 20 * 100) + "%";
+
+  if (count === 20) {
+    setTimeout(finishQuiz, 600);
+  }
+
+}
+
+function updateTimer() {
+
+  const minutes = Math.floor(remaining / 60);
+  const seconds = remaining % 60;
+
+  document.getElementById("timer").textContent =
+    String(minutes).padStart(2,"0") + ":" +
+    String(seconds).padStart(2,"0");
+
+  document.getElementById("timer").style.color =
+    remaining <= 20 ? "#ff5964" : "#d6b66a";
+}
+
+function finishQuiz() {
+
+  if (finished) return;
+  finished = true;
+
+  clearInterval(interval);
+
+  document.getElementById("quiz").style.display = "none";
+  document.getElementById("result").style.display = "block";
+
+  document.getElementById("finalScore").textContent = score + "/20";
+
+  let message = "";
+
+  if (score >= 18) message = "🔥 أنت تعرف أحمد بشكل مذهل!";
+  else if (score >= 15) message = "🏆 أنت من أقرب الناس لأحمد!";
+  else if (score >= 11) message = "👏 تعرف أحمد كويس!";
+  else if (score >= 6) message = "😅 محتاج تعرف أحمد أكتر!";
+  else message = "😂 واضح إنك لسه متعرفش أحمد!";
+
+  document.getElementById("message").textContent = message;
+
+  document.getElementById("details").textContent =
+    "أجبت عن " + count + " سؤالًا من أصل 20. " +
+    "الإجابات الصحيحة: " + score +
+    " | الخاطئة أو غير المجابة: " + (20-score);
+
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+async function shareResult() {
+
+  const text =
+    "🏆 تحدي WHO KNOWS AHMED?\n" +
+    "أنا جبت " + score + " من 20!\n" +
+    "هل تقدر تجيب أعلى مني؟ 🔥";
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title:"نتيجتي في تحدي أحمد",
+        text:text
+      });
+    } catch(e) {}
+  } else {
+    try {
+      await navigator.clipboard.writeText(text);
+      alert("تم نسخ نتيجتك! ابعتها لأصحابك.");
+    } catch(e) {
+      alert(text);
+    }
+  }
+}
+
+</script>
+</body>
+</html>
